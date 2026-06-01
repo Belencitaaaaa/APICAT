@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>The Cat API</title>
+</head>
+<body style="background-color: rgb(255, 227, 249); text-align: center;">
+
+    <h1>¿Qué entendí que es o hace una API?</h1>
+
+    <p>
+      Entendí que una API sirve para pedir información a otro sitio web
+      . En este ejercicio
+       la API nos envía una foto de un gato cada vez que la solicitamos
+      , y luego la mostramos en nuestra página usando JavaScript.
+    </p>
+
+    <button id="gatoBoton">IMAGEN DE GATOS</button>
+
+    <br><br>
+
+    <img id="gatoFoto" width="300px">
+
+    <script>
+        const boton = document.getElementById("gatoBoton");
+        const foto = document.getElementById("gatoFoto");
+
+        async function obtenerGato() {
+            const respuesta = await fetch("https://api.thecatapi.com/v1/images/search");
+            const datos = await respuesta.json();
+
+            foto.src = datos[0].url;
+        }
+
+        boton.addEventListener("click", obtenerGato);
+
+        obtenerGato();
+    </script>
+
+</body>
+</html>
